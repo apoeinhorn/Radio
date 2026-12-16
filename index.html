@@ -14,6 +14,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255,255,255,0.1);
+      --star: #fbbf24;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,11 +30,11 @@
     header {
       position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 0;
     }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
     .logo-icon {
@@ -41,11 +42,23 @@
       background: var(--primary); color: #051014;
       display: grid; place-items: center; font-size: 20px;
     }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 600; }
     .nav-links a:hover { color: var(--primary); }
 
+    .header-rating-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: var(--text);
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .header-rating-badge:hover { transform: translateY(-1px); }
+
     .hero {
-      padding: 56px 0 36px;
+      padding: 52px 0 34px;
       text-align: center;
     }
     .onair-badge {
@@ -94,7 +107,7 @@
     .btn-ghost:hover { border-color: var(--primary); }
 
     .section { padding: 34px 0; }
-    .section-head { margin-bottom: 20px; }
+    .section-head { margin-bottom: 18px; }
     .section-head h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
     .section-head p { color: var(--muted); font-size: 14px; }
 
@@ -102,9 +115,10 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px;
     }
 
+    /* Team Grid */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -131,7 +145,48 @@
     .team-card .role { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
     .team-card .show-tag { font-size: 12px; color: var(--muted); }
 
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    /* Star Rating & Reviews */
+    .avg-pill-inline {
+      background: color-mix(in srgb, var(--card) 90%, #000);
+      border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px;
+    }
+    .review-tabs {
+      display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .rev-tab-btn {
+      background: var(--card); color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: 0.15s;
+    }
+    .rev-tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .rev-tab-btn.active {
+      background: var(--primary); color: #041216; border-color: var(--primary);
+    }
+
+    .star-picker {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .star-btn {
+      background: transparent; border: none;
+      font-size: 34px; line-height: 1;
+      color: var(--muted); opacity: 0.4;
+      cursor: pointer; transition: transform 0.12s, color 0.12s, opacity 0.12s;
+      padding: 2px;
+    }
+    .star-btn.active {
+      color: var(--star);
+      opacity: 1;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+    }
+    .star-btn:hover { transform: scale(1.15); }
+    .star-label-hint {
+      margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--star);
+    }
+
     label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
     input, textarea {
       width: 100%; padding: 11px 13px; border-radius: 10px;
@@ -140,9 +195,43 @@
       color: var(--text); font-family: inherit; font-size: 14px; outline: none;
     }
     input:focus, textarea:focus { border-color: var(--primary); }
-    .wish-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
-    .feedback-msg { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--primary); }
+    .feedback-msg { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--primary); }
 
+    /* Average Summary Box at Top of All Reviews Tab */
+    .avg-summary-box {
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      background: color-mix(in srgb, var(--bg) 65%, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .avg-score-big {
+      font-size: 42px; font-weight: 800; line-height: 1; color: var(--star);
+    }
+    .avg-stars-row {
+      font-size: 20px; color: var(--star); letter-spacing: 2px;
+    }
+    .avg-sub-text {
+      font-size: 13px; color: var(--muted); margin-top: 2px;
+    }
+
+    .reviews-list {
+      display: grid; gap: 12px;
+    }
+    .review-item {
+      background: color-mix(in srgb, var(--bg) 55%, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 13px; padding: 15px 16px;
+    }
+    .review-item-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px;
+    }
+    .review-author { font-weight: 700; font-size: 14.5px; }
+    .review-date { font-size: 12px; color: var(--muted); }
+    .review-stars { color: var(--star); font-size: 15px; letter-spacing: 1px; margin-bottom: 6px; }
+    .review-text { font-size: 14px; color: var(--text); opacity: 0.92; }
+
+    /* Player Bar */
     .player-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: color-mix(in srgb, var(--card) 92%, #000);
@@ -172,7 +261,6 @@
     }
 
     @media (max-width: 680px) {
-      .form-row { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .vol-box { display: none; }
     }
@@ -186,12 +274,21 @@
         <div class="logo-icon">🦄</div>
         <span>Apoeinhorn FM</span>
       </a>
-      <nav class="nav-links">
-        <a href="#team">Moderatoren</a>
-        <a href="#wunschbox">Wunschbox</a>
-        <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
-        <a href="https://tiktok.com" target="_blank" rel="noopener">Socials</a>
-      </nav>
+      <div class="header-right">
+        <nav class="nav-links">
+          <a href="#team">Moderatoren</a>
+          <a href="#bewertungen" onclick="switchReviewTab('write')">Bewerten</a>
+          <a href="#bewertungen" onclick="switchReviewTab('all')">Alle Bewertungen</a>
+          <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener">Socials</a>
+        </nav>
+        
+          <a href="#bewertungen" onclick="switchReviewTab('all')" class="header-rating-badge" title="Alle Bewertungen anzeigen">
+            <span style="color:#fbbf24;">★</span>
+            <span id="headerAvgVal">5.0</span> / 5.0 (<span id="headerAvgCount">2</span>)
+          </a>
+        
+      </div>
     </div>
   </header>
 
@@ -202,7 +299,7 @@
       <p>Willkommen bei Apoeinhorn FM! Wir bringen dir die besten Club-Hits, Electronic Beats und Live-Shows direkt ins Wohnzimmer oder auf dein Smartphone.</p>
       <div class="hero-btns">
         <button type="button" class="btn-primary" onclick="toggleRadio()">▶ Jetzt Live hören</button>
-        <a href="#wunschbox" class="btn-ghost">🎵 Song wünschen</a>
+        <a href="#bewertungen" onclick="switchReviewTab('write')" class="btn-ghost">⭐ Sender bewerten</a>
         
       </div>
     </section>
@@ -227,51 +324,74 @@
         </section>
       
     
-        <section id="wunschbox" class="section">
-          <div class="section-head">
-            <h2>🎵 Wunschbox &amp; Grüße</h2>
-            <p>Direkt ins Studio-Liveboard</p>
+        <section id="bewertungen" class="section">
+          <div class="section-head" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+            <div>
+              <h2>⭐ Hörer-Bewertungen</h2>
+              <p>Wie gefällt dir unser Programm auf Apoeinhorn FM?</p>
+            </div>
+            <div class="avg-pill-inline" id="sectionAvgBadge">
+              <span style="color:#fbbf24;">★</span> <strong id="sectionAvgVal">5.0</strong> / 5.0 (<span id="sectionAvgCount">2</span>)
+            </div>
           </div>
-          <div class="card wish-card">
-            <form id="wishForm" onsubmit="submitSongWish(event)">
-              <div class="form-row">
-                <div>
-                  <label>Dein Name / Nickname *</label>
-                  <input type="text" id="wName" required placeholder="z.B. Alex">
+
+          <!-- Interactive Tabs: Bewertung abgeben / Alle Bewertungen -->
+          <div class="review-tabs">
+            <button type="button" id="revTabBtnWrite" class="rev-tab-btn active" onclick="switchReviewTab('write')">
+              ⭐ Bewertung abgeben
+            </button>
+            <button type="button" id="revTabBtnAll" class="rev-tab-btn" onclick="switchReviewTab('all')">
+              💬 Alle Bewertungen (<span id="tabReviewCount">2</span>)
+            </button>
+          </div>
+
+          <!-- Panel 1: Write Review -->
+          <div id="revPanelWrite" class="card">
+            <form id="reviewForm" onsubmit="submitStarReview(event)">
+              <div style="margin-bottom:16px;">
+                <label>Deine Sterne-Bewertung (1 bis 5 Sterne) *</label>
+                <div class="star-picker" id="starPicker" onmouseleave="resetStarHover()">
+                  <button type="button" class="star-btn active" data-val="1" onmouseenter="hoverStars(1)" onclick="selectStars(1)" aria-label="1 Stern">★</button>
+                  <button type="button" class="star-btn active" data-val="2" onmouseenter="hoverStars(2)" onclick="selectStars(2)" aria-label="2 Sterne">★</button>
+                  <button type="button" class="star-btn active" data-val="3" onmouseenter="hoverStars(3)" onclick="selectStars(3)" aria-label="3 Sterne">★</button>
+                  <button type="button" class="star-btn active" data-val="4" onmouseenter="hoverStars(4)" onclick="selectStars(4)" aria-label="4 Sterne">★</button>
+                  <button type="button" class="star-btn active" data-val="5" onmouseenter="hoverStars(5)" onclick="selectStars(5)" aria-label="5 Sterne">★</button>
+                  <span id="starLabelText" class="star-label-hint">5 von 5 Sternen – Spitzenklasse!</span>
                 </div>
-                <div>
-                  <label>Musikwunsch (Interpret &amp; Titel) *</label>
-                  <input type="text" id="wSong" required placeholder="z.B. Robin Schulz - Sugar">
-                </div>
               </div>
-              <div style="margin-top:12px;">
-                <label>Dein Gruß an die Community oder den Moderator</label>
-                <textarea id="wMsg" rows="3" placeholder="Liebe Grüße an alle Zuhörer!"></textarea>
+
+              <div style="margin-bottom:12px;">
+                <label>Dein Name / Nickname *</label>
+                <input type="text" id="rName" required placeholder="z.B. Sarah M.">
               </div>
-              <div class="wish-actions">
-                <button type="submit" class="btn-primary" id="wishSubmitBtn">🚀 Wunsch absenden</button>
-                <button type="button" class="btn-ghost" onclick="togglePinPrompt()">🔒 Mod-Ansicht</button>
+
+              <div style="margin-bottom:14px;">
+                <label>Dein Kommentar zum Sender &amp; zur Musik *</label>
+                <textarea id="rComment" rows="3" required placeholder="Schreibe hier, was dir an unserem Webradio besonders gefällt..."></textarea>
               </div>
-              <div id="wishFeedback" class="feedback-msg"></div>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+                <button type="submit" class="btn-primary" id="reviewSubmitBtn">⭐ Bewertung veröffentlichen</button>
+                <button type="button" class="btn-ghost" onclick="switchReviewTab('all')">Alle Bewertungen ansehen →</button>
+              </div>
+              <div id="reviewFeedback" class="feedback-msg"></div>
             </form>
+          </div>
 
-            
-              <div id="pinPromptBox" style="display:none; margin-top:14px; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
-                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-                  <input type="password" id="modPinInput" placeholder="Moderatoren-PIN eingeben" style="max-width:220px; padding:8px 11px; font-size:13px;">
-                  <button type="button" class="btn-primary" style="padding:8px 14px; font-size:13px;" onclick="unlockModBoard()">Freischalten</button>
-                </div>
-                <div id="pinErrorMsg" style="font-size:12px; color:#f87171; margin-top:6px;"></div>
+          <!-- Panel 2: All Reviews + Top Average Summary -->
+          <div id="revPanelAll" class="card" style="display:none;">
+            <!-- Average Stars Summary Box at Top -->
+            <div class="avg-summary-box">
+              <div class="avg-score-big" id="bigAvgNumber">5.0</div>
+              <div>
+                <div class="avg-stars-row" id="bigAvgStars">★★★★★</div>
+                <div class="avg-sub-text">Durchschnitt aus <strong id="bigAvgTotal">2</strong> Hörer-Bewertungen</div>
               </div>
+              <button type="button" class="btn-primary" style="margin-left:auto;" onclick="switchReviewTab('write')">+ Eigene Bewertung</button>
+            </div>
 
-              <div id="modBoardPanel" style="display:none; margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                  <strong>📥 Eingegangene Studio-Wünsche</strong>
-                  <button type="button" class="btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="loadModWishes()">🔄 Aktualisieren</button>
-                </div>
-                <div id="modWishesContainer" style="font-size:13px; color:#94a3b8;">Lade...</div>
-              </div>
-            
+            <!-- List of all reviews -->
+            <div id="allReviewsList" class="reviews-list"></div>
           </div>
         </section>
       
@@ -298,11 +418,11 @@
 
   <audio id="radioAudio" preload="none" src="https://n11a-eu.rcs.revma.com/1z19ak79n98uv"></audio>
 
-  <script type="application/json" id="webradio-studio-config">{"stationName":"Apoeinhorn FM","logoBadge":"🦄","logoUrl":"","tagline":"Dein Beat. Deine Community. 24/7 Live.","heroDesc":"Willkommen bei Apoeinhorn FM! Wir bringen dir die besten Club-Hits, Electronic Beats und Live-Shows direkt ins Wohnzimmer oder auf dein Smartphone.","bgColor":"#090d16","cardColor":"#121929","primaryColor":"#06b6d4","textColor":"#f8fafc","streamUrl":"https://n11a-eu.rcs.revma.com/1z19ak79n98uv","currentShow":"Beat Blender","streamGenre":"Deep House & Beats","nowPlayingText":"LIVE ON AIR – Dein Webradio Stream läuft in HD-Qualität","playlistLink":"","showTeam":true,"team":[{"name":"Apoeinhorn","role":"Studioleitung","show":"","avatar":"🎧","live":true}],"showWishes":true,"wishMode":"firebase","firebaseDbUrl":"https://mega-imperium-d4a32-default-rtdb.firebaseio.com/","studioPin":"Larathomas3815.","whatsappNumber":"","studioEmail":"apoeinhornki@gmail.com","discordWebhook":"","socialDiscord":"https://discord.com","socialInsta":"https://tiktok.com","footerText":"© 2026 Apoeinhorn FM Webradio • Alle Rechte vorbehalten • Impressum & Datenschutz"}</script>
+  <script type="application/json" id="webradio-studio-config">{"stationName":"Apoeinhorn FM","logoBadge":"🦄","logoUrl":"","tagline":"Dein Beat. Deine Community. 24/7 Live.","heroDesc":"Willkommen bei Apoeinhorn FM! Wir bringen dir die besten Club-Hits, Electronic Beats und Live-Shows direkt ins Wohnzimmer oder auf dein Smartphone.","bgColor":"#090d16","cardColor":"#121929","primaryColor":"#06b6d4","textColor":"#f8fafc","streamUrl":"https://n11a-eu.rcs.revma.com/1z19ak79n98uv","currentShow":"Beat Blender","streamGenre":"Deep House & Beats","nowPlayingText":"LIVE ON AIR – Dein Webradio Stream läuft in HD-Qualität","playlistLink":"","showTeam":true,"team":[{"name":"Apoeinhorn","role":"Studioleitung","show":"","avatar":"🎧","live":true}],"showReviews":true,"firebaseDbUrl":"https://mega-imperium-d4a32-default-rtdb.firebaseio.com/","socialDiscord":"https://discord.com","socialInsta":"https://tiktok.com","footerText":"© 2026 Apoeinhorn FM Webradio • Alle Rechte vorbehalten • Impressum & Datenschutz","showWishes":true,"wishMode":"firebase","studioPin":"Larathomas3815.","whatsappNumber":"","studioEmail":"apoeinhornki@gmail.com","discordWebhook":""}</script>
 
   <script>
     const STREAM_URL = "https://n11a-eu.rcs.revma.com/1z19ak79n98uv";
-    const WISH_CFG = {"mode":"firebase","station":"Apoeinhorn FM","firebaseDbUrl":"https://mega-imperium-d4a32-default-rtdb.firebaseio.com/","studioPin":"Larathomas3815.","whatsappNumber":"","studioEmail":"apoeinhornki@gmail.com","discordWebhook":""};
+    const REVIEW_CFG = {"station":"Apoeinhorn FM","firebaseDbUrl":"https://mega-imperium-d4a32-default-rtdb.firebaseio.com/"};
 
     const audio = document.getElementById('radioAudio');
     const playBtn = document.getElementById('playBtn');
@@ -337,148 +457,216 @@
       audio.volume = parseFloat(val);
     }
 
-    async function submitSongWish(e) {
-      e.preventDefault();
-      const name = document.getElementById('wName').value.trim();
-      const song = document.getElementById('wSong').value.trim();
-      const message = document.getElementById('wMsg').value.trim();
-      const fb = document.getElementById('wishFeedback');
-      const btn = document.getElementById('wishSubmitBtn');
+    // --- 1-5 STAR RATING & REVIEWS SYSTEM ---
+    let selectedRating = 5;
+    const starDescriptions = {
+      1: '1 von 5 Sternen – Ausbaufähig',
+      2: '2 von 5 Sternen – Geht so',
+      3: '3 von 5 Sternen – Ganz gut',
+      4: '4 von 5 Sternen – Richtig stark!',
+      5: '5 von 5 Sternen – Spitzenklasse!'
+    };
 
-      if (!name || !song) return;
-      btn.disabled = true;
-      fb.textContent = 'Sende Wunsch ans Studio...';
+    const defaultSampleReviews = [
+      {
+        name: 'Markus K.',
+        rating: 5,
+        comment: 'Mega Soundqualität und super abwechslungsreiche Musikauswahl – läuft bei mir jeden Tag!',
+        date: '14.12.2026'
+      },
+      {
+        name: 'Julia B.',
+        rating: 5,
+        comment: 'Tolle Moderatoren und richtig gute Stimmung im Stream!',
+        date: '15.12.2026'
+      }
+    ];
 
+    const LOCAL_REVIEWS_KEY = 'webradio_reviews_' + (REVIEW_CFG.station || 'station').toLowerCase().replace(/[^a-z0-9]/g, '_');
+
+    function getLocalReviews() {
       try {
-        if (WISH_CFG.mode === 'whatsapp') {
-          const num = (WISH_CFG.whatsappNumber || '').replace(/[^0-9]/g, '');
-          if (!num) throw new Error('Keine WhatsApp-Nummer im Editor hinterlegt.');
-          const text = encodeURIComponent(
-            '📻 Songwunsch für ' + WISH_CFG.station + '\n' +
-            '👤 Name: ' + name + '\n' +
-            '🎵 Song: ' + song +
-            (message ? '\n💬 Gruß: ' + message : '')
-          );
-          window.open('https://wa.me/' + num + '?text=' + text, '_blank');
-          fb.textContent = '✅ WhatsApp wurde mit deinem Songwunsch geöffnet!';
+        const raw = localStorage.getItem(LOCAL_REVIEWS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
         }
-        else if (WISH_CFG.mode === 'email') {
-          const mail = (WISH_CFG.studioEmail || '').trim();
-          if (!mail) throw new Error('Keine Studio-E-Mail im Editor hinterlegt.');
-          const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(mail), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              _subject: '🎵 Neuer Songwunsch (' + WISH_CFG.station + '): ' + song,
-              Name: name,
-              Musikwunsch: song,
-              Gruss: message || '-'
-            })
-          });
-          if (!res.ok) throw new Error('E-Mail Versand fehlgeschlagen.');
-          fb.textContent = '✅ Danke! Dein Songwunsch wurde per E-Mail ans Studio gesendet.';
-        }
-        else if (WISH_CFG.mode === 'discord') {
-          const hook = (WISH_CFG.discordWebhook || '').trim();
-          if (!hook) throw new Error('Keine Discord Webhook URL hinterlegt.');
-          const res = await fetch(hook, {
+      } catch (e) {}
+      return defaultSampleReviews.slice();
+    }
+
+    function saveLocalReviews(list) {
+      try {
+        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function paintStars(count) {
+      document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
+        const v = Number(btn.dataset.val);
+        btn.classList.toggle('active', v <= count);
+      });
+    }
+
+    function hoverStars(count) {
+      paintStars(count);
+    }
+
+    function resetStarHover() {
+      paintStars(selectedRating);
+    }
+
+    function selectStars(count) {
+      selectedRating = count;
+      paintStars(count);
+      const lbl = document.getElementById('starLabelText');
+      if (lbl) lbl.textContent = starDescriptions[count] || (count + ' von 5 Sternen');
+    }
+
+    function switchReviewTab(tab) {
+      const pWrite = document.getElementById('revPanelWrite');
+      const pAll = document.getElementById('revPanelAll');
+      const bWrite = document.getElementById('revTabBtnWrite');
+      const bAll = document.getElementById('revTabBtnAll');
+      if (!pWrite || !pAll) return;
+
+      if (tab === 'all') {
+        pWrite.style.display = 'none';
+        pAll.style.display = 'block';
+        bAll.classList.add('active');
+        bWrite.classList.remove('active');
+        loadAllReviews();
+      } else {
+        pAll.style.display = 'none';
+        pWrite.style.display = 'block';
+        bWrite.classList.add('active');
+        bAll.classList.remove('active');
+      }
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderReviewsUI(reviews) {
+      const list = Array.isArray(reviews) ? reviews : [];
+      const count = list.length;
+      const sum = list.reduce((acc, r) => acc + (Math.min(5, Math.max(1, Number(r.rating) || 5))), 0);
+      const avg = count ? (sum / count).toFixed(1) : '0.0';
+      const roundedStars = count ? Math.round(sum / count) : 0;
+
+      ['headerAvgVal', 'sectionAvgVal', 'bigAvgNumber'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = avg;
+      });
+      ['headerAvgCount', 'sectionAvgCount', 'tabReviewCount', 'bigAvgTotal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(count);
+      });
+
+      const bigStarsEl = document.getElementById('bigAvgStars');
+      if (bigStarsEl) {
+        bigStarsEl.textContent = '★'.repeat(roundedStars) + '☆'.repeat(5 - roundedStars);
+      }
+
+      const container = document.getElementById('allReviewsList');
+      if (!container) return;
+
+      if (!count) {
+        container.innerHTML = '<p style="opacity:0.75; font-size:14px;">Noch keine Bewertungen vorhanden. Schreibe jetzt die erste!</p>';
+        return;
+      }
+
+      container.innerHTML = list.map(r => {
+        const s = Math.min(5, Math.max(1, Number(r.rating) || 5));
+        const starsHtml = '★'.repeat(s) + '☆'.repeat(5 - s);
+        return '<div class="review-item">' +
+          '<div class="review-item-head">' +
+            '<span class="review-author">' + esc(r.name || 'Hörer') + '</span>' +
+            '<span class="review-date">' + esc(r.date || '') + '</span>' +
+          '</div>' +
+          '<div class="review-stars">' + starsHtml + ' <span style="font-size:12px; opacity:0.75;">(' + s + '/5)</span></div>' +
+          '<div class="review-text">' + esc(r.comment || '') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function loadAllReviews() {
+      const base = (REVIEW_CFG.firebaseDbUrl || '').trim().replace(/\/$/, '');
+      if (base) {
+        try {
+          const res = await fetch(base + '/radio_reviews.json');
+          const data = await res.json();
+          if (data && typeof data === 'object') {
+            const arr = Object.values(data).reverse();
+            renderReviewsUI(arr);
+            return;
+          } else if (data === null) {
+            renderReviewsUI([]);
+            return;
+          }
+        } catch (e) {}
+      }
+      renderReviewsUI(getLocalReviews());
+    }
+
+    async function submitStarReview(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('rName');
+      const commentEl = document.getElementById('rComment');
+      const fb = document.getElementById('reviewFeedback');
+      const btn = document.getElementById('reviewSubmitBtn');
+
+      const name = nameEl.value.trim();
+      const comment = commentEl.value.trim();
+      if (!name || !comment) return;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('de-DE') + ' • ' + now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      const newEntry = {
+        name: name,
+        rating: selectedRating,
+        comment: comment,
+        date: dateStr
+      };
+
+      btn.disabled = true;
+      fb.textContent = 'Speichere deine ' + selectedRating + '-Sterne-Bewertung...';
+
+      const base = (REVIEW_CFG.firebaseDbUrl || '').trim().replace(/\/$/, '');
+      try {
+        if (base) {
+          const res = await fetch(base + '/radio_reviews.json', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              username: WISH_CFG.station + ' Wunschbox',
-              embeds: [{
-                title: '🎵 Neuer Songwunsch: ' + song,
-                color: 4437377,
-                fields: [
-                  { name: 'Hörer', value: name, inline: true },
-                  { name: 'Gruß', value: message || 'Kein Grußtext', inline: false }
-                ],
-                timestamp: new Date().toISOString()
-              }]
-            })
+            body: JSON.stringify(newEntry)
           });
-          if (!res.ok) throw new Error('Discord Webhook Fehler.');
-          fb.textContent = '✅ Dein Songwunsch wurde live in unseren Discord gepostet!';
+          if (!res.ok) throw new Error('Fehler beim Speichern in Firebase.');
+        } else {
+          const current = getLocalReviews();
+          current.unshift(newEntry);
+          saveLocalReviews(current);
         }
-        else {
-          const base = (WISH_CFG.firebaseDbUrl || '').trim().replace(/\/$/, '');
-          if (!base) throw new Error('Keine Firebase Database URL im Editor hinterlegt.');
-          const now = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-          const res = await fetch(base + '/radio_wishes.json', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, song, message, time: now, done: false })
-          });
-          if (!res.ok) throw new Error('Firebase Speicherfehler.');
-          fb.textContent = '✅ Dein Songwunsch ist live im Studio angekommen!';
-        }
-        document.getElementById('wishForm').reset();
+
+        document.getElementById('reviewForm').reset();
+        selectStars(5);
+        fb.textContent = '✅ Vielen Dank! Deine Bewertung wurde veröffentlicht.';
+        await loadAllReviews();
+        setTimeout(() => switchReviewTab('all'), 650);
       } catch (err) {
-        fb.textContent = '⚠️ ' + (err.message || 'Fehler beim Senden.');
+        fb.textContent = '⚠️ ' + (err.message || 'Bewertung konnte nicht gespeichert werden.');
       } finally {
         btn.disabled = false;
       }
     }
 
-    function togglePinPrompt() {
-      const panel = document.getElementById('modBoardPanel');
-      const promptBox = document.getElementById('pinPromptBox');
-      if (!panel) return;
-      if (panel.style.display === 'block') {
-        panel.style.display = 'none';
-        if (promptBox) promptBox.style.display = 'none';
-        return;
-      }
-      if (!WISH_CFG.studioPin) {
-        panel.style.display = 'block';
-        loadModWishes();
-        return;
-      }
-      if (promptBox) {
-        promptBox.style.display = promptBox.style.display === 'block' ? 'none' : 'block';
-      }
-    }
-
-    function unlockModBoard() {
-      const input = document.getElementById('modPinInput');
-      const err = document.getElementById('pinErrorMsg');
-      const panel = document.getElementById('modBoardPanel');
-      const promptBox = document.getElementById('pinPromptBox');
-      if (!input || !panel) return;
-      if (input.value === WISH_CFG.studioPin) {
-        err.textContent = '';
-        promptBox.style.display = 'none';
-        panel.style.display = 'block';
-        loadModWishes();
-      } else {
-        err.textContent = 'Falsche PIN!';
-      }
-    }
-
-    async function loadModWishes() {
-      const box = document.getElementById('modWishesContainer');
-      const base = (WISH_CFG.firebaseDbUrl || '').trim().replace(/\/$/, '');
-      if (!base) {
-        box.textContent = 'Keine Firebase URL konfiguriert.';
-        return;
-      }
-      box.textContent = 'Lade Wünsche...';
-      try {
-        const res = await fetch(base + '/radio_wishes.json');
-        const data = await res.json();
-        if (!data) {
-          box.textContent = 'Noch keine Wünsche vorhanden.';
-          return;
-        }
-        box.innerHTML = Object.values(data).reverse().map(w =>
-          '<div style="padding:8px 0; border-bottom:1px solid var(--border);">' +
-          '<strong>🎵 ' + (w.song || '') + '</strong> – <span>' + (w.name || 'Anonym') + ' (' + (w.time || '') + ')</span>' +
-          (w.message ? '<div style="opacity:0.8; font-size:12px;">„' + w.message + '“</div>' : '') +
-          '</div>'
-        ).join('');
-      } catch (e) {
-        box.textContent = 'Fehler beim Abrufen der Wünsche.';
-      }
+    // Load reviews immediately on page load so header & section averages are up-to-date
+    if (document.getElementById('bewertungen')) {
+      loadAllReviews();
     }
   </script>
 </body>
