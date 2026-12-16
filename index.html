@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apoeinhorn FM – Webradio Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #121929;
+      --primary: #06b6d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; }
+    .logo-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--primary); color: #051014;
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+    .onair-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      color: var(--primary);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 640px; margin: 0 auto 26px;
+      color: var(--muted); font-size: 16px;
+    }
+    .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    .btn-primary {
+      background: var(--primary); color: #041216;
+      border: none; padding: 12px 22px; border-radius: 11px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); padding: 11px 18px; border-radius: 11px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover { border-color: var(--primary); }
+
+    .section { padding: 34px 0; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .section-head p { color: var(--muted); font-size: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .team-card { position: relative; text-align: center; padding: 24px 18px; }
+    .live-pill {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(16, 185, 129, 0.18); color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    }
+    .avatar-emoji {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      display: grid; place-items: center; font-size: 28px;
+      margin: 0 auto 12px;
+    }
+    .avatar-img {
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      margin: 0 auto 12px; display: block; border: 2px solid var(--primary);
+    }
+    .team-card h3 { font-size: 17px; margin-bottom: 2px; }
+    .team-card .role { font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+    .team-card .show-tag { font-size: 12px; color: var(--muted); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    input, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 75%, var(--card));
+      color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+    .wish-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    .feedback-msg { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--primary); }
+
+    .player-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: color-mix(in srgb, var(--card) 92%, #000);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .player-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .play-btn {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--primary); color: #041216;
+      border: none; font-size: 18px; font-weight: 800; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .track-info { flex: 1; min-width: 0; }
+    .track-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vol-box { display: flex; align-items: center; gap: 8px; }
+    .vol-box input[type="range"] { width: 95px; padding: 0; accent-color: var(--primary); }
+
+    footer {
+      text-align: center; padding: 30px 20px; color: var(--muted); font-size: 12.5px;
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+
+    @media (max-width: 680px) {
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .vol-box { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="logo-icon">🦄</div>
+        <span>Apoeinhorn FM</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#team">Moderatoren</a>
+        <a href="#wunschbox">Wunschbox</a>
+        <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener">Socials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="onair-badge"><span class="pulse-dot"></span> Dein Beat. Deine Community. 24/7 Live.</div>
+      <h1>Apoeinhorn FM</h1>
+      <p>Willkommen bei Apoeinhorn FM! Wir bringen dir die besten Club-Hits, Electronic Beats und Live-Shows direkt ins Wohnzimmer oder auf dein Smartphone.</p>
+      <div class="hero-btns">
+        <button type="button" class="btn-primary" onclick="toggleRadio()">▶ Jetzt Live hören</button>
+        <a href="#wunschbox" class="btn-ghost">🎵 Song wünschen</a>
+        
+      </div>
+    </section>
+
+    
+        <section id="team" class="section">
+          <div class="section-head">
+            <h2>🎙️ Unser Moderatoren-Team</h2>
+            <p>Die Stimmen hinter Apoeinhorn FM</p>
+          </div>
+          <div class="team-grid">
+            
+                <div class="card team-card">
+                  <span class="live-pill">● ON AIR</span>
+                  <div class="avatar-emoji">🎧</div>
+                  <h3>Apoeinhorn </h3>
+                  <div class="role">Studioleitung </div>
+                  <div class="show-tag">Show: </div>
+                </div>
+              
+          </div>
+        </section>
+      
+    
+        <section id="wunschbox" class="section">
+          <div class="section-head">
+            <h2>🎵 Wunschbox &amp; Grüße</h2>
+            <p>Direkt ins Studio-Liveboard</p>
+          </div>
+          <div class="card wish-card">
+            <form id="wishForm" onsubmit="submitSongWish(event)">
+              <div class="form-row">
+                <div>
+                  <label>Dein Name / Nickname *</label>
+                  <input type="text" id="wName" required placeholder="z.B. Alex">
+                </div>
+                <div>
+                  <label>Musikwunsch (Interpret &amp; Titel) *</label>
+                  <input type="text" id="wSong" required placeholder="z.B. Robin Schulz - Sugar">
+                </div>
+              </div>
+              <div style="margin-top:12px;">
+                <label>Dein Gruß an die Community oder den Moderator</label>
+                <textarea id="wMsg" rows="3" placeholder="Liebe Grüße an alle Zuhörer!"></textarea>
+              </div>
+              <div class="wish-actions">
+                <button type="submit" class="btn-primary" id="wishSubmitBtn">🚀 Wunsch absenden</button>
+                <button type="button" class="btn-ghost" onclick="togglePinPrompt()">🔒 Mod-Ansicht</button>
+              </div>
+              <div id="wishFeedback" class="feedback-msg"></div>
+            </form>
+
+            
+              <div id="pinPromptBox" style="display:none; margin-top:14px; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                  <input type="password" id="modPinInput" placeholder="Moderatoren-PIN eingeben" style="max-width:220px; padding:8px 11px; font-size:13px;">
+                  <button type="button" class="btn-primary" style="padding:8px 14px; font-size:13px;" onclick="unlockModBoard()">Freischalten</button>
+                </div>
+                <div id="pinErrorMsg" style="font-size:12px; color:#f87171; margin-top:6px;"></div>
+              </div>
+
+              <div id="modBoardPanel" style="display:none; margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <strong>📥 Eingegangene Studio-Wünsche</strong>
+                  <button type="button" class="btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="loadModWishes()">🔄 Aktualisieren</button>
+                </div>
+                <div id="modWishesContainer" style="font-size:13px; color:#94a3b8;">Lade...</div>
+              </div>
+            
+          </div>
+        </section>
+      
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Apoeinhorn FM Webradio • Alle Rechte vorbehalten • Impressum &amp; Datenschutz</div>
+  </footer>
+
+  <!-- Sticky Stream Player -->
+  <div class="player-bar">
+    <div class="player-inner">
+      <button type="button" class="play-btn" id="playBtn" onclick="toggleRadio()" aria-label="Play/Pause">▶</button>
+      <div class="track-info">
+        <div class="track-title" id="playerTitle">Beat Blender • Apoeinhorn FM</div>
+        <div class="track-sub" id="playerStatus">LIVE ON AIR – Dein Webradio Stream läuft in HD-Qualität</div>
+      </div>
+      <div class="vol-box">
+        <span>🔊</span>
+        <input type="range" min="0" max="1" step="0.02" value="0.85" oninput="setVolume(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <audio id="radioAudio" preload="none" src="https://ice1.somafm.com/beatblender-128-mp3"></audio>
+
+  <script>
+    const STREAM_URL = "https://ice1.somafm.com/beatblender-128-mp3";
+    const WISH_CFG = {"mode":"firebase","station":"Apoeinhorn FM","firebaseDbUrl":"https://mega-imperium-d4a32-default-rtdb.firebaseio.com/","studioPin":"3815","whatsappNumber":"","studioEmail":"apoeinhornki@gmail.com","discordWebhook":""};
+
+    const audio = document.getElementById('radioAudio');
+    const playBtn = document.getElementById('playBtn');
+    const statusEl = document.getElementById('playerStatus');
+    let isPlaying = false;
+
+    function toggleRadio() {
+      if (!STREAM_URL) {
+        statusEl.textContent = '⚠️ Keine Stream-URL hinterlegt.';
+        return;
+      }
+      if (!isPlaying) {
+        audio.src = STREAM_URL;
+        statusEl.textContent = '⏳ Verbinde mit Live-Stream...';
+        audio.play().then(() => {
+          isPlaying = true;
+          playBtn.textContent = '⏸';
+          statusEl.textContent = '🔴 LIVE • ' + "Deep House & Beats";
+        }).catch(() => {
+          statusEl.textContent = '⚠️ Stream konnte nicht gestartet werden (Autoplay oder URL prüfen).';
+        });
+      } else {
+        audio.pause();
+        audio.src = '';
+        isPlaying = false;
+        playBtn.textContent = '▶';
+        statusEl.textContent = '⏸ Stream pausiert';
+      }
+    }
+
+    function setVolume(val) {
+      audio.volume = parseFloat(val);
+    }
+
+    async function submitSongWish(e) {
+      e.preventDefault();
+      const name = document.getElementById('wName').value.trim();
+      const song = document.getElementById('wSong').value.trim();
+      const message = document.getElementById('wMsg').value.trim();
+      const fb = document.getElementById('wishFeedback');
+      const btn = document.getElementById('wishSubmitBtn');
+
+      if (!name || !song) return;
+      btn.disabled = true;
+      fb.textContent = 'Sende Wunsch ans Studio...';
+
+      try {
+        if (WISH_CFG.mode === 'whatsapp') {
+          const num = (WISH_CFG.whatsappNumber || '').replace(/[^0-9]/g, '');
+          if (!num) throw new Error('Keine WhatsApp-Nummer im Editor hinterlegt.');
+          const text = encodeURIComponent(
+            '📻 Songwunsch für ' + WISH_CFG.station + '\n' +
+            '👤 Name: ' + name + '\n' +
+            '🎵 Song: ' + song +
+            (message ? '\n💬 Gruß: ' + message : '')
+          );
+          window.open('https://wa.me/' + num + '?text=' + text, '_blank');
+          fb.textContent = '✅ WhatsApp wurde mit deinem Songwunsch geöffnet!';
+        }
+        else if (WISH_CFG.mode === 'email') {
+          const mail = (WISH_CFG.studioEmail || '').trim();
+          if (!mail) throw new Error('Keine Studio-E-Mail im Editor hinterlegt.');
+          const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(mail), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: '🎵 Neuer Songwunsch (' + WISH_CFG.station + '): ' + song,
+              Name: name,
+              Musikwunsch: song,
+              Gruss: message || '-'
+            })
+          });
+          if (!res.ok) throw new Error('E-Mail Versand fehlgeschlagen.');
+          fb.textContent = '✅ Danke! Dein Songwunsch wurde per E-Mail ans Studio gesendet.';
+        }
+        else if (WISH_CFG.mode === 'discord') {
+          const hook = (WISH_CFG.discordWebhook || '').trim();
+          if (!hook) throw new Error('Keine Discord Webhook URL hinterlegt.');
+          const res = await fetch(hook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: WISH_CFG.station + ' Wunschbox',
+              embeds: [{
+                title: '🎵 Neuer Songwunsch: ' + song,
+                color: 4437377,
+                fields: [
+                  { name: 'Hörer', value: name, inline: true },
+                  { name: 'Gruß', value: message || 'Kein Grußtext', inline: false }
+                ],
+                timestamp: new Date().toISOString()
+              }]
+            })
+          });
+          if (!res.ok) throw new Error('Discord Webhook Fehler.');
+          fb.textContent = '✅ Dein Songwunsch wurde live in unseren Discord gepostet!';
+        }
+        else {
+          const base = (WISH_CFG.firebaseDbUrl || '').trim().replace(/\/$/, '');
+          if (!base) throw new Error('Keine Firebase Database URL im Editor hinterlegt.');
+          const now = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+          const res = await fetch(base + '/radio_wishes.json', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, song, message, time: now, done: false })
+          });
+          if (!res.ok) throw new Error('Firebase Speicherfehler.');
+          fb.textContent = '✅ Dein Songwunsch ist live im Studio angekommen!';
+        }
+        document.getElementById('wishForm').reset();
+      } catch (err) {
+        fb.textContent = '⚠️ ' + (err.message || 'Fehler beim Senden.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function togglePinPrompt() {
+      const panel = document.getElementById('modBoardPanel');
+      const promptBox = document.getElementById('pinPromptBox');
+      if (!panel) return;
+      if (panel.style.display === 'block') {
+        panel.style.display = 'none';
+        if (promptBox) promptBox.style.display = 'none';
+        return;
+      }
+      if (!WISH_CFG.studioPin) {
+        panel.style.display = 'block';
+        loadModWishes();
+        return;
+      }
+      if (promptBox) {
+        promptBox.style.display = promptBox.style.display === 'block' ? 'none' : 'block';
+      }
+    }
+
+    function unlockModBoard() {
+      const input = document.getElementById('modPinInput');
+      const err = document.getElementById('pinErrorMsg');
+      const panel = document.getElementById('modBoardPanel');
+      const promptBox = document.getElementById('pinPromptBox');
+      if (!input || !panel) return;
+      if (input.value === WISH_CFG.studioPin) {
+        err.textContent = '';
+        promptBox.style.display = 'none';
+        panel.style.display = 'block';
+        loadModWishes();
+      } else {
+        err.textContent = 'Falsche PIN!';
+      }
+    }
+
+    async function loadModWishes() {
+      const box = document.getElementById('modWishesContainer');
+      const base = (WISH_CFG.firebaseDbUrl || '').trim().replace(/\/$/, '');
+      if (!base) {
+        box.textContent = 'Keine Firebase URL konfiguriert.';
+        return;
+      }
+      box.textContent = 'Lade Wünsche...';
+      try {
+        const res = await fetch(base + '/radio_wishes.json');
+        const data = await res.json();
+        if (!data) {
+          box.textContent = 'Noch keine Wünsche vorhanden.';
+          return;
+        }
+        box.innerHTML = Object.values(data).reverse().map(w =>
+          '<div style="padding:8px 0; border-bottom:1px solid var(--border);">' +
+          '<strong>🎵 ' + (w.song || '') + '</strong> – <span>' + (w.name || 'Anonym') + ' (' + (w.time || '') + ')</span>' +
+          (w.message ? '<div style="opacity:0.8; font-size:12px;">„' + w.message + '“</div>' : '') +
+          '</div>'
+        ).join('');
+      } catch (e) {
+        box.textContent = 'Fehler beim Abrufen der Wünsche.';
+      }
+    }
+  </script>
+</body>
+</html>
